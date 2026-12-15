@@ -29,4 +29,4 @@ Right-click the icon and choose **Бүгдийг харах**. Every shot is lis
 
 ## How Claude is reached
 
-`background.js` sends each saved shot to `host/claude-host.mjs` through Chrome's native messaging. The host runs `claude -p` with Haiku and no tools, settings, plugins or saved session, so it is quick. The answer goes into `ai:<time>`. Nothing passes through any server of ours, and there is no API key: the `claude` CLI uses your own login. To use another model, add `SNAPNOTE_MODEL=sonnet` to `host/run.sh`.
+`background.js` sends each saved shot to `host/claude-host.mjs` through Chrome's native messaging. The host runs `claude -p` with Sonnet and no tools, settings, plugins or saved session, so a note takes about 2.5 s. The answer goes into `ai:<time>`. Nothing passes through any server of ours, and there is no API key: the `claude` CLI uses your own login. To use another model, add `SNAPNOTE_MODEL=haiku` to `host/run.sh`.

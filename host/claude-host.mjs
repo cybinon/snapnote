@@ -1,13 +1,14 @@
 // Chrome native messaging host (registered by install.sh): one shot in, one short note out ({ text } or { error }).
 // It runs your own `claude` CLI, so it uses your Claude login (subscription): no API key, nothing stored here.
-// Kept fast: Haiku, no tools, no settings, hooks, plugins, MCP servers or saved session.
+// Kept fast (about 2.5 s a note): no tools, no settings, hooks, plugins, MCP servers or saved session.
 import { spawn } from 'node:child_process';
 
 const CLAUDE = process.env.SNAPNOTE_CLAUDE || 'claude';
-const MODEL = process.env.SNAPNOTE_MODEL || 'haiku';
+const MODEL = process.env.SNAPNOTE_MODEL || 'sonnet';
 const PROMPT = `You turn a screenshot from a product feedback meeting into a short note for the developer.
 The pen marks, boxes, arrows and text drawn on the picture, and the speaker's note, are the feedback.
-Write 1-2 short sentences: what is shown and what should change. Name the exact button, field or section.
+Write one short sentence, at most 20 words, saying what should change. Name the exact button, field or section.
+Describe only what you can see; do not guess.
 Write in the language of the speaker's note; in Mongolian if there is no note. Plain text, no preamble, no markdown.`;
 
 function reply(msg) {
