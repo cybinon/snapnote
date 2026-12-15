@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "Snapnote",
+  "version": "2.0",
+  "description": "Уулзалтын үеэр дэлгэцийн хэсгийг сонгож, зурж, тэмдэглэл бичнэ. Claude товч тайлбар нэмнэ.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAmPNg0n8rgJSn3kuAJD0xQj3NEHebIdnE26lH5boCx0A8fDaCc5eRCIaLK4wy0MKREL6xHOdqUquLtSaWUCEkT5ZVm/QsnTJEGJ3cUBvorHf2eEGP6fF7xRAO8mqPJXxudaJ8l59slbru8DR8ZvwfePmu6gLK3dMEUarYNHpW6pGMPqNaR1EMtK/2U8uZgQWz1u59nbdQw6P8788XYR6lA6Q8wViLkjKBoGWyVzxpapyARhezIF6o47vSq4bPQLcoafdrEeofDpi0Rb4XYS6RnmZb2VMKMeun2AttK5EkIpMFJFOWgV48U5IadU+W5nKADdGJeQ54Q+d8owhUbE8r7QIDAQAB",
+  "icons": { "128": "icon.png" },
+  "action": { "default_icon": "icon.png", "default_title": "Snapnote (Alt+Shift+S)" },
+  "background": { "service_worker": "background.js" },
+  "permissions": ["activeTab", "scripting", "storage", "unlimitedStorage", "contextMenus", "nativeMessaging"],
+  "commands": {
+    "_execute_action": { "suggested_key": { "default": "Alt+Shift+S" } }
+  }
+}
