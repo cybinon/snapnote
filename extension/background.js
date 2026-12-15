@@ -6,7 +6,16 @@ const HOST = 'mn.snapnote.claude';
 chrome.runtime.onInstalled.addListener(() =>
   chrome.contextMenus.create({ id: 'review', title: 'Бүгдийг харах', contexts: ['action'] }),
 );
-chrome.contextMenus.onClicked.addListener(() => chrome.tabs.create({ url: 'review.html' }));
+chrome.contextMenus.onClicked.addListener(review);
+chrome.commands.onCommand.addListener((c) => c === 'review' && review());
+
+// Alt+Shift+V or the menu: brings the review page forward if it is open somewhere, else opens it.
+async function review() {
+  const [open] = await chrome.runtime.getContexts({ contextTypes: ['TAB'], documentUrls: [chrome.runtime.getURL('review.html')] });
+  if (!open) return chrome.tabs.create({ url: 'review.html' });
+  await chrome.tabs.update(open.tabId, { active: true });
+  await chrome.windows.update(open.windowId, { focused: true });
+}
 
 chrome.action.onClicked.addListener(start);
 async function start(tab) {

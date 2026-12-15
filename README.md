@@ -11,7 +11,7 @@ A Chrome extension for feedback in a meeting, on any site. You select an area of
    host/install.sh        # registers the Claude host with Chrome, Chromium and Brave
    ```
 
-The extension ID is fixed by `key` in the manifest. You can move the folder, or load it again, and your shots stay where they are.
+To change either shortcut, go to `chrome://extensions/shortcuts`. The extension ID is fixed by `key` in the manifest. You can move the folder, or load it again, and your shots stay where they are.
 
 ## In the meeting
 
@@ -20,12 +20,13 @@ The extension ID is fixed by `key` in the manifest. You can move the folder, or 
 | **Alt+Shift+S** or click the icon | the view freezes; drag to select an area (a click or **Enter** takes the whole view) |
 | ✎ ▭ ↗ T and the three colours | pen, box, arrow, text; **Ctrl+Z** undoes |
 | type your note, **Enter** | saved; the icon shows the number of shots. **Esc** cancels |
+| **Alt+Shift+V** | opens the review page (below) |
 
 The note field keeps the typing cursor while you draw, so you can draw and type in any order.
 
 ## After
 
-Right-click the icon and choose **Бүгдийг харах**. Every shot is listed with your note and Claude's, and both can be edited. **✨ Claude дахин бичих** asks Claude again. **HTML татах** saves one file with the pictures inside. **PDF / хэвлэх** prints one shot per page. Untick **Claude тайлбар бичих** for meetings whose screens shouldn't leave this computer.
+Press **Alt+Shift+V**, or right-click the icon and choose **Бүгдийг харах**. If the page is already open, it comes to the front instead of opening a second copy. Every shot is listed with your note and Claude's, and both can be edited. **✨ Claude дахин бичих** asks Claude again. **HTML татах** saves one file with the pictures inside. **PDF / хэвлэх** prints one shot per page. Untick **Claude тайлбар бичих** for meetings whose screens shouldn't leave this computer.
 
 ## How Claude is reached
 
