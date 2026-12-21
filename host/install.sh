@@ -1,5 +1,5 @@
 #!/bin/sh
-# Registers the Claude host with Chrome, Chromium and Brave for this user (Linux). Run once, and again if node or
+# Registers the Claude host with Chrome, Chromium and Brave for this user (Linux and macOS). Run once, and again if node or
 # claude moves. Chrome starts hosts with a bare PATH, so run.sh is written with both paths spelled out.
 set -e
 cd "$(dirname "$0")"
@@ -14,7 +14,9 @@ SNAPNOTE_CLAUDE="$CLAUDE" exec "$NODE" "$DIR/claude-host.mjs"
 EOF
 chmod +x run.sh
 
-for d in "$HOME/.config/google-chrome" "$HOME/.config/chromium" "$HOME/.config/BraveSoftware/Brave-Browser"; do
+MAC="$HOME/Library/Application Support"
+for d in "$HOME/.config/google-chrome" "$HOME/.config/chromium" "$HOME/.config/BraveSoftware/Brave-Browser" \
+  "$MAC/Google/Chrome" "$MAC/Chromium" "$MAC/BraveSoftware/Brave-Browser"; do
   [ -d "$d" ] || continue
   mkdir -p "$d/NativeMessagingHosts"
   cat > "$d/NativeMessagingHosts/mn.snapnote.claude.json" <<EOF

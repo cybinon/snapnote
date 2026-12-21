@@ -25,10 +25,11 @@ figcaption p { margin: 2px 0 8px; overflow-wrap: anywhere; }
 .note.ai { margin-top: 6px; border-left-color: #8b8b95; background: #f5f5f7; }
 .note.ai::before { content: 'Claude · '; color: var(--muted); font-weight: 600; }
 .note:not([contenteditable]):empty, .note.ai:empty { display: none; }
+select { font: inherit; max-width: 220px; padding: 7px 8px; border: 1px solid var(--border); border-radius: 10px; background: #fff; }
 label { display: flex; gap: 6px; align-items: center; margin-right: 8px; }
 
 @media print {
-  .review header button, .review header label, .del, .ask { display: none; }
+  .review header button, .review header label, .review header select, .del, .ask { display: none; }
   .review header { position: static; }
   figure { break-after: page; }
 }

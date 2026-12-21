@@ -28,6 +28,10 @@ The note field keeps the typing cursor while you draw, so you can draw and type 
 
 Press **Alt+Shift+V**, or right-click the icon and choose **Бүгдийг харах**. If the page is already open, it comes to the front instead of opening a second copy. Every shot is listed with your note and Claude's, and both can be edited. **✨ Claude дахин бичих** asks Claude again. **HTML татах** saves one file with the pictures inside. **PDF / хэвлэх** prints one shot per page. Untick **Claude тайлбар бичих** for meetings whose screens shouldn't leave this computer.
 
+## Sound
+
+On the review page, choose your microphone in the list and press **● Дуу бичих** at the start of the meeting. The first time, Chrome (and macOS) ask to allow the microphone; after that the list shows each microphone by name, and your choice is remembered. Keep the review page open in a tab while you record: closing it stops the recording. **■ Зогсоох** saves one sound file to Downloads (`.m4a` on a Mac, about 30 MB an hour). Each shot taken while recording shows how far into the file it is, as 🎙 12:40. The sound is not transcribed and never leaves the computer.
+
 ## How Claude is reached
 
 `background.js` sends each saved shot to `host/claude-host.mjs` through Chrome's native messaging. The host runs `claude -p` with Sonnet and no tools, settings, plugins or saved session, so a note takes about 2.5 s. The answer goes into `ai:<time>`. Nothing passes through any server of ours, and there is no API key: the `claude` CLI uses your own login. To use another model, add `SNAPNOTE_MODEL=haiku` to `host/run.sh`.
